@@ -1,0 +1,280 @@
+@model Models.ViewModel.LoginViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - SmartQuote</title>
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,800" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            background: #f6f5f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            font-family: 'Montserrat', sans-serif;
+            height: 100vh;
+            margin: 0;
+        }
+        h1 { font-weight: bold; margin: 0; }
+        p { font-size: 14px; font-weight: 100; line-height: 20px; letter-spacing: 0.5px; margin: 20px 0 30px; }
+        span { font-size: 12px; }
+        a { color: #333; font-size: 14px; text-decoration: none; margin: 15px 0; }
+        
+        button {
+            border-radius: 20px;
+            border: 1px solid #000;
+            background-color: transparent; /* Transparente para pegar a cor do fundo */
+            color: #000;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 12px 45px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: transform 80ms ease-in;
+            cursor: pointer;
+        }
+        
+        button.ghost {
+            background-color: transparent;
+            border-color: #000;
+            color: #000;
+        }
+        
+        /* Estilo específico para o botão de entrar no formulário */
+        .btn-submit {
+            background-color: #333;
+            color: #fff;
+            border: none;
+            margin-top: 10px;
+        }
+
+        button:active { transform: scale(0.95); }
+        button:focus { outline: none; }
+
+        form {
+            background-color: #dcdcdc; /* Cinza do seu desenho */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 0 50px;
+            height: 100%;
+            text-align: center;
+        }
+
+        input {
+            background-color: #eee; /* Rosa claro dos inputs */
+            border: none;
+            padding: 12px 15px;
+            margin: 8px 0;
+            width: 100%;
+        }
+        
+        /* Cor dos inputs Admin (Rosa) */
+        .admin-form input { background-color: #ea9999; opacity: 0.7; color: black;}
+        
+        /* Cor dos inputs Fornecedor (Verde) - opcional, ou pode ser rosa também */
+        .fornecedor-form input { background-color: #ea9999; opacity: 0.7; color: black;}
+
+        .container {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22);
+            position: relative;
+            overflow: hidden;
+            width: 768px;
+            max-width: 100%;
+            min-height: 480px;
+        }
+
+        .form-container {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            transition: all 0.6s ease-in-out;
+        }
+
+        /* Login Admin (Esquerda) */
+        .sign-in-container {
+            left: 0;
+            width: 50%;
+            z-index: 2;
+        }
+
+        /* Login Fornecedor (Direita - escondido inicialmente) */
+        .sign-up-container {
+            left: 0;
+            width: 50%;
+            opacity: 0;
+            z-index: 1;
+        }
+
+        /* Animação de troca */
+        .container.right-panel-active .sign-in-container {
+            transform: translateX(100%);
+        }
+
+        .container.right-panel-active .sign-up-container {
+            transform: translateX(100%);
+            opacity: 1;
+            z-index: 5;
+            animation: show 0.6s;
+        }
+
+        @@keyframes show {
+            0%, 49.99% { opacity: 0; z-index: 1; }
+            50%, 100% { opacity: 1; z-index: 5; }
+        }
+
+        /* O Painel Colorido que desliza */
+        .overlay-container {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 50%;
+            height: 100%;
+            overflow: hidden;
+            transition: transform 0.6s ease-in-out;
+            z-index: 100;
+        }
+
+        .container.right-panel-active .overlay-container {
+            transform: translateX(-100%);
+        }
+
+        .overlay {
+            /* Gradiente padrão (Rosa) - Tela Admin visível */
+            background: #ea9999; 
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: 0 0;
+            color: #000;
+            position: relative;
+            left: -100%;
+            height: 100%;
+            width: 200%;
+            transform: translateX(0);
+            transition: transform 0.6s ease-in-out;
+        }
+
+        /* Quando painel move, muda a cor para Verde */
+        .container.right-panel-active .overlay {
+            transform: translateX(50%);
+            background: #ddf7b2; /* Verde Pastel */
+        }
+
+        .overlay-panel {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 0 40px;
+            text-align: center;
+            top: 0;
+            height: 100%;
+            width: 50%;
+            transform: translateX(0);
+            transition: transform 0.6s ease-in-out;
+        }
+
+        .overlay-left {
+            transform: translateX(-20%);
+        }
+
+        .container.right-panel-active .overlay-left {
+            transform: translateX(0);
+        }
+
+        .overlay-right {
+            right: 0;
+            transform: translateX(0);
+        }
+
+        .container.right-panel-active .overlay-right {
+            transform: translateX(20%);
+        }
+        
+        .text-danger { color: red; font-size: 12px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="container">
+    
+    <div class="form-container sign-up-container">
+        <form asp-action="LoginFornecedor" method="post" class="fornecedor-form">
+            <h1>Login Fornecedor</h1>
+            <p>Entre para enviar suas propostas</p>
+            
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <input asp-for="Email" placeholder="Email" type="email" />
+            <input asp-for="Senha" placeholder="Senha" type="password" />
+
+            <a asp-controller="Fornecedores" asp-action="Create" style="font-size: 12px; margin: 10px 0; color: #333;">
+                Não tem conta? <strong>Cadastre-se aqui</strong>
+            </a>
+
+            <button type="submit" class="btn-submit">Entrar</button>
+        </form>
+    </div>
+
+    <div class="form-container sign-in-container">
+        <form asp-action="LoginAdmin" method="post" class="admin-form">
+            <h1>Login Administrador</h1>
+            <p>Gerencie suas cotações</p>
+
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <input asp-for="Email" placeholder="Email" type="email" />
+            <input asp-for="Senha" placeholder="Senha" type="password" />
+            
+            <button type="submit" class="btn-submit">Entrar</button>
+        </form>
+    </div>
+
+    <div class="overlay-container">
+        <div class="overlay">
+            
+            <div class="overlay-panel overlay-left">
+                <h1>SmartQuote</h1>
+                <p>Sou um Administrador e quero gerenciar cotações.</p>
+                <button class="ghost" id="signIn">Login Administrador</button>
+            </div>
+
+            <div class="overlay-panel overlay-right">
+                <h1>SmartQuote</h1>
+                <p>Novos anúncios todos os dias, entre agora para a revolução das cotações</p>
+                <button class="ghost" id="signUp">Login Fornecedor</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    const signUpButton = document.getElementById('signUp');
+    const signInButton = document.getElementById('signIn');
+    const container = document.getElementById('container');
+
+    // Quando clicar em "Login Fornecedor"
+    signUpButton.addEventListener('click', () => {
+        container.classList.add("right-panel-active");
+    });
+
+    // Quando clicar em "Login Admin"
+    signInButton.addEventListener('click', () => {
+        container.classList.remove("right-panel-active");
+    });
+</script>
+
+</body>
+</html>

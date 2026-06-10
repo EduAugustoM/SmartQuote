@@ -1,0 +1,32 @@
+@model Models.Entidades.Produto
+
+@{
+    ViewData["Title"] = "Detalhes";
+}
+
+<h1>Detalhes do Produto</h1>
+
+<div>
+    <h4>Informações completas</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Nome:</dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.nome)
+        </dd>
+        
+        <dt class="col-sm-2">Descrição:</dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.descricao)
+        </dd>
+        
+        <dt class="col-sm-2">Unidade:</dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.unidade)
+        </dd>
+    </dl>
+</div>
+<div class="mt-3">
+    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning">Editar</a> |
+    <a asp-action="Index" class="btn btn-secondary">Voltar para a Lista</a>
+</div>

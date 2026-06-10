@@ -1,0 +1,75 @@
+@model Models.ViewModel.PreencherPropostaViewModel
+
+@{
+    ViewData["Title"] = "Preencher Proposta";
+}
+
+<div style="background-color: #ddf7b2; padding: 20px; margin-bottom: 20px; border-radius: 5px;">
+    <h2>Responder Cotação #@Model.IdCotacao</h2>
+    <p>@Model.DescricaoCotacao</p>
+    <small>Prazo: @Model.Prazo</small>
+</div>
+
+<div class="card shadow-sm" style="background-color: #d9d9d9; border: none;">
+    <div class="card-body">
+        
+        <form asp-action="Preencher" method="post">
+            <input type="hidden" asp-for="IdCotacao" />
+            <input type="hidden" asp-for="DescricaoCotacao" />
+            <input type="hidden" asp-for="Prazo" />
+
+            <h4 class="mb-3 text-center">Itens Solicitados</h4>
+            <p class="text-center text-muted">Informe seu preço unitário para os itens abaixo.</p>
+            
+            <div class="table-responsive">
+                <table class="table table-bordered bg-white">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Produto</th>
+                            <th>Quantidade</th>
+                            <th style="width: 200px;">Seu Preço (Unitário)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.Itens.Count; i++)
+                        {
+                            <tr>
+                                <td class="align-middle">
+                                    @Model.Itens[i].NomeProduto
+                                    
+                                    <input type="hidden" asp-for="Itens[i].IdItemCotacao" />
+                                    <input type="hidden" asp-for="Itens[i].NomeProduto" />
+                                    <input type="hidden" asp-for="Itens[i].Quantidade" />
+                                </td>
+                                <td class="align-middle text-center">
+                                    @Model.Itens[i].Quantidade
+                                </td>
+                                <td>
+                                    <div class="input-group">
+                                        <span class="input-group-text">R$</span>
+                                        <input asp-for="Itens[i].PrecoUnitario" 
+                                               class="form-control" 
+                                               type="number" step="0.01" min="0"
+                                               placeholder="0,00" />
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="d-grid gap-2 col-6 mx-auto mt-4">
+                <button type="submit" class="btn btn-lg" 
+                        style="background-color: #4e86d9; border: 2px solid black; font-weight: bold;">
+                    ENVIAR PROPOSTA
+                </button>
+            </div>
+            
+            <div class="text-center mt-2">
+                <a asp-action="Index" class="text-muted">Cancelar e voltar</a>
+            </div>
+
+        </form>
+    </div>
+</div>

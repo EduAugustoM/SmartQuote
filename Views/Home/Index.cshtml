@@ -1,0 +1,97 @@
+﻿@model prova_web2.ViewModels.HomeDashboardViewModel
+
+@{
+    ViewData["Title"] = "Página Inicial";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">SmartQuote - Visão Geral</h2>
+
+    <div class="card mb-4 shadow-sm" style="background-color: color-mix(in srgb, #0B5ED7 60%, white);"> <div class="card-body">
+            <h3 class="card-title text-center">Cotações em andamento - resumo</h3>
+            <table class="table table-borderless table-sm">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Data Criação</th>
+                        <th>Prazo</th>
+                        <th>Status</th>
+                        <th>Descrição</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.CotacoesRecentes)
+                    {
+                        <tr>
+                            <td>@item.Id</td>
+                            <td>@item.dataCriacao.ToShortDateString()</td>
+                            <td>@item.prazo.ToShortDateString()</td>
+                            <td>@(item.status ? "Aberta" : "Fechada")</td>
+                            <td>@item.descricao</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            @if (!Model.CotacoesRecentes.Any())
+            {
+                <p class="text-center text-muted">Nenhuma cotação encontrada.</p>
+            }
+        </div>
+    </div>
+
+    <div class="card mb-4 shadow-sm" style="background-color: color-mix(in srgb, #0B5ED7 60%, white);">
+        <div class="card-body">
+            <h3 class="card-title text-center">Listagem de fornecedores - resumo</h3>
+            <table class="table table-borderless table-sm">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>CNPJ</th>
+                        <th>Responsável</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.FornecedoresCadastrados)
+                    {
+                        <tr>
+                            <td>@item.Id</td>
+                            <td>@item.nomeFornecedor</td>
+                            <td>@item.cnpj</td>
+                            <td>@item.nomeFornecedor</td> <td>@item.email</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card mb-4 shadow-sm" style="background-color: color-mix(in srgb, #0B5ED7 60%, white);">
+        <div class="card-body">
+            <h3 class="card-title text-center">Listagem de produtos - resumo</h3>
+            <table class="table table-borderless table-sm">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Descrição</th>
+                        <th>Unidade</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.ProdutosCadastrados)
+                    {
+                        <tr>
+                            <td>@item.Id</td>
+                            <td>@item.nome</td>
+                            <td>@item.descricao</td>
+                            <td>@item.unidade</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,56 @@
+@model Models.Entidades.Fornecedor
+
+@{
+    ViewData["Title"] = "Cadastrar";
+}
+
+<h1>Cadastrar Fornecedor</h1>
+
+<h4>Novo Parceiro</h4>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="nomeFornecedor" class="control-label">Nome da Empresa / Responsável</label>
+                <input asp-for="nomeFornecedor" class="form-control" placeholder="Ex: Tech Soluções Ltda" />
+                <span asp-validation-for="nomeFornecedor" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="cnpj" class="control-label">CNPJ</label>
+                <input asp-for="cnpj" class="form-control" placeholder="00.000.000/0001-00" />
+                <span asp-validation-for="cnpj" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="telefone" class="control-label">Telefone</label>
+                <input asp-for="telefone" class="form-control" />
+                <span asp-validation-for="telefone" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="email" class="control-label">E-mail (Login)</label>
+                <input asp-for="email" class="form-control" type="email" />
+                <span asp-validation-for="email" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="senha" class="control-label">Senha de Acesso</label>
+                <input asp-for="senha" class="form-control" type="password" />
+                <span asp-validation-for="senha" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                <input type="submit" value="Cadastrar" class="btn btn-primary btn-lg" />
+                <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

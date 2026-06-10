@@ -1,0 +1,53 @@
+@model Models.Entidades.Fornecedor
+
+@{
+    ViewData["Title"] = "Editar";
+}
+
+<h1>Editar Fornecedor</h1>
+
+<h4>Alterar Cadastro</h4>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            
+            <input type="hidden" asp-for="senha" />
+
+            <div class="form-group mb-3">
+                <label asp-for="nomeFornecedor" class="control-label">Nome</label>
+                <input asp-for="nomeFornecedor" class="form-control" />
+                <span asp-validation-for="nomeFornecedor" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="cnpj" class="control-label">CNPJ</label>
+                <input asp-for="cnpj" class="form-control" />
+                <span asp-validation-for="cnpj" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="telefone" class="control-label">Telefone</label>
+                <input asp-for="telefone" class="form-control" />
+                <span asp-validation-for="telefone" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="email" class="control-label">E-mail</label>
+                <input asp-for="email" class="form-control" />
+                <span asp-validation-for="email" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                <input type="submit" value="Salvar Alterações" class="btn btn-primary" />
+                <a asp-controller="PortalFornecedor" asp-action="Index" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

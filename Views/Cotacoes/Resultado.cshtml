@@ -1,0 +1,106 @@
+@model Models.ViewModel.ResultadoCotacaoViewModel
+
+@{
+    ViewData["Title"] = "Resultado da Cotação";
+}
+
+<div class="container mt-4">
+    
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>🏆 Resultado da Cotação</h1>
+        <a asp-action="Index" class="btn btn-outline-secondary">Voltar para Lista</a>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">Dados da Cotação #@Model.Cotacao.Id</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-8">
+                    <h3 class="card-title">@Model.Cotacao.descricao</h3>
+                    <p class="text-muted">Criada em: @Model.Cotacao.dataCriacao.ToString("dd/MM/yyyy")</p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <strong>Status:</strong>
+                    @if(Model.Cotacao.status)
+                    {
+                        <span class="badge bg-success fs-6">Aberta</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary fs-6">Encerrada</span>
+                    }
+                    <br />
+                    <small class="text-muted">Prazo: @Model.Cotacao.prazo.ToString("dd/MM/yyyy HH:mm")</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-primary">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0 text-center">🥇 Melhores Propostas (Menor Preço Total)</h4>
+        </div>
+        <div class="card-body p-0">
+            
+            @if (!Model.MelhoresPropostas.Any())
+            {
+                <div class="p-5 text-center text-muted">
+                    <h4>Nenhuma proposta recebida ainda.</h4>
+                    <p>Aguarde os fornecedores enviarem seus orçamentos.</p>
+                </div>
+            }
+            else
+            {
+                <table class="table table-hover mb-0 text-center align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 100px;">Posição</th>
+                            <th>Fornecedor</th>
+                            <th>Valor Total da Proposta</th>
+                            <th>Situação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{ int posicao = 1; }
+                        @foreach (var proposta in Model.MelhoresPropostas)
+                        {
+                            string rowClass = posicao == 1 ? "table-success fw-bold" : "";
+                            
+                            <tr class="@rowClass">
+                                <td>
+                                    @if(posicao == 1) { <span style="font-size: 1.5rem;">🥇</span> }
+                                    else if(posicao == 2) { <span style="font-size: 1.2rem;">🥈</span> }
+                                    else if(posicao == 3) { <span style="font-size: 1.2rem;">🥉</span> }
+                                    else { <span>@posicao º</span> }
+                                </td>
+                                <td class="text-start ps-5">
+                                    @proposta.NomeFornecedor
+                                </td>
+                                <td class="fs-5">
+                                    R$ @proposta.ValorTotal.ToString("N2")
+                                </td>
+                                <td>
+                                    @if(posicao == 1)
+                                    {
+                                        <span class="badge bg-success">Vencedor</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">-</span>
+                                    }
+                                </td>
+                            </tr>
+                            posicao++;
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+        <div class="card-footer text-muted text-center">
+            <small>* O valor total é a soma de (Preço Unitário × Quantidade) de todos os itens cotados.</small>
+        </div>
+    </div>
+
+</div>

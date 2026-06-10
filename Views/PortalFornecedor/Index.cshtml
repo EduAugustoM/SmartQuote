@@ -1,0 +1,53 @@
+@model IEnumerable<Models.Entidades.Cotacao>
+
+@{
+    ViewData["Title"] = "Cotações em Aberto";
+}
+
+<div style="background-color: #ddf7b2; padding: 20px; margin-bottom: 20px; border-radius: 5px;">
+    <h2>SmartQuote - Painel do Fornecedor</h2>
+    <p><strong>Cotações Disponíveis</strong></p>
+</div>
+
+<div class="card text-center shadow-sm" style="background-color: color-mix(in srgb, #0B5ED7 60%, white); border: none;">
+    <div class="card-body">
+        <h3 class="card-title mb-4">Cotações em andamento</h3>
+
+        <div class="table-responsive">
+            <table class="table table-borderless">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Data Criação</th>
+                        <th>Prazo</th>
+                        <th>Descrição</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Id</td>
+                            <td>@item.dataCriacao.ToShortDateString()</td>
+                            <td>@item.prazo.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@item.descricao</td>
+                            <td>
+                                <a asp-action="Preencher" asp-route-id="@item.Id" 
+                                   class="btn btn-light" 
+                                   style="border: 2px solid black; font-weight: bold;">
+                                   Enviar Cotação
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            
+            @if (!Model.Any())
+            {
+                <p>Nenhuma cotação aberta no momento.</p>
+            }
+        </div>
+    </div>
+</div>

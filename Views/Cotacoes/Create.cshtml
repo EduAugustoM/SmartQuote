@@ -1,0 +1,75 @@
+@model Models.ViewModel.CriarCotacaoViewModel
+
+@{
+    ViewData["Title"] = "Nova Cotação";
+}
+
+<h2>Criar Nova Cotação</h2>
+
+<div class="row">
+    <div class="col-md-12">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="card mb-3">
+                <div class="card-header">Dados Gerais</div>
+                <div class="card-body">
+                    <div class="form-group mb-3">
+                        <label asp-for="Descricao" class="control-label">Descrição / Título</label>
+                        <input asp-for="Descricao" class="form-control" placeholder="Ex: Compra de Material de Escritório Semestral" />
+                        <span asp-validation-for="Descricao" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Prazo" class="control-label">Prazo para Respostas</label>
+                        <input asp-for="Prazo" class="form-control" type="datetime-local" />
+                        <span asp-validation-for="Prazo" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-3">
+                <div class="card-header">Selecione os Produtos</div>
+                <div class="card-body">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th style="width: 50px;">Incluir</th>
+                                <th>Produto</th>
+                                <th style="width: 150px;">Quantidade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 0; i < Model.Produtos.Count; i++)
+                            {
+                                <tr>
+                                    <td>
+                                        <input type="checkbox" asp-for="@Model.Produtos[i].Selecionado" />
+                                        <input type="hidden" asp-for="@Model.Produtos[i].IdProduto" />
+                                        <input type="hidden" asp-for="@Model.Produtos[i].Nome" />
+                                    </td>
+                                    <td>
+                                        @Model.Produtos[i].Nome 
+                                        <small class="text-muted">(@Model.Produtos[i].Unidade)</small>
+                                    </td>
+                                    <td>
+                                        <input asp-for="@Model.Produtos[i].Quantidade" class="form-control form-control-sm" min="0" />
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Criar Cotação" class="btn btn-primary btn-lg" />
+                <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
